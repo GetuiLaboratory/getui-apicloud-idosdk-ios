@@ -1,0 +1,179 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,initial-scale=1.0,width=device-width" />
+    <title>APP</title>
+    <link rel="stylesheet" type="text/css" href="../css/api.css" />
+    <link rel="stylesheet" type="text/css" href="../css/common.css" />
+    <style>
+        #feature {
+            display: -webkit-box;
+            -webkit-box-orient: horizontal;
+        }
+
+        .featureList {
+            margin-top: 2px;
+            margin-left: 2px;
+            height: 30px;
+            border: 1px solid #D6D6D6;
+            -webkit-box-flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div style="width:20px;height:100px;"></div>
+        <div id="feature">
+            <input class="featureList" type="button" value="trackEventBegin" onclick="trackEventBegin()" />
+            <input class="featureList" type="button" value="trackEventEnd" onclick="trackEventEnd()" />
+            <input class="featureList" type="button" value="trackCountEvent" onclick="trackCountEvent()" />
+            <input class="featureList" type="button" value="setProfile" onclick="setProfile()" />
+            <input class="featureList" type="button" value="userId" onclick="userId()" />
+            <input class="featureList" type="button" value="registerEventProperties" onclick="registerEventProperties()" />
+            <input class="featureList" type="button" value="getVersion" onclick="getVersion()" />
+        </div>
+        <ul id="sys-info"></ul>
+    </div>
+</body>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript">
+
+    function printfLog(log) {
+        var str;
+        str = '<li><div class="txt">' + log + '</div></li>';
+        $api.byId('sys-info').innerHTML += str;
+    }
+
+    var ido;
+    apiready = function () {
+        var param = {
+            msg: "hello app"
+        };
+        ido = api.require('GetuiIdo');
+        ido.initialize(callback);
+        var params = {
+            debugEnable: '1',
+            sessionTime: '30000',
+            minAppActiveDuration:'0',
+            maxAppActiveDuration:'43200000',
+            eventUploadInterval:'10',
+            eventForceUploadSize:'30',
+            profileUploadInterval:'5',
+            profileForceUploadSize:'5',
+            userId:'userid123', //开发者替换成自己的 用户userid
+            applicationGroupIdentifier:'group123',  //开发者替换成自己的 groupid
+            eventProperties:{
+                'common1':'cc1',
+                "commonInt":987
+            },
+
+        };
+        ido.preSetParams(params);
+        
+        var startparam = {
+            appId: 'xXmjbbab3b5F1m7wAYZoG2',
+            channel:'channel1'
+        };
+        ido.startSdk(startparam);
+    }
+    function callback(ret, err) {
+        alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+        var log;
+        switch (ret.type) {
+            case 'GTCountSDKDidReceiveGtcid':
+                log = 'gtcid:' + ret.cid;
+                break;
+        }
+        if (log) {
+            printfLog(log);
+        }
+    }
+
+    function trackEventBegin() {
+        var param = {
+            eventId: 'event1',
+        };
+        ido.trackEventBegin(param, function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'trackEventBegin:' + ret.result;
+            printfLog(log);
+        });
+    }
+
+    function trackEventEnd() {
+        var param = {
+            eventId: "event1",
+            args: {
+                'score':1001,
+                'game':'football'
+            }
+        };
+        ido.trackEventEnd(param, function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'trackEventEnd:' + ret.result;
+            printfLog(log);
+        });
+    };
+    function trackCountEvent() {
+        var param = {
+            eventId: 'tick',  
+            args: {
+                'score':666,
+                'game':'kakak'
+            }
+        };
+        ido.trackCountEvent(param, function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'trackCountEvent:' + ret.result;
+            printfLog(log);
+        });
+    };
+    function setProfile() {
+        var param = {
+            profiles:{
+                'name': 'ak',
+            }
+        };
+        ido.setProfile(param, function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'setProfile:' + ret.result;
+            printfLog(log);
+        });
+    }
+    function userId() {
+        var param = {
+            userId: '998',
+        };
+        ido.userId(param, function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'userId:' + ret.result;
+            printfLog(log);
+        });
+    }
+    function registerEventProperties() {
+        var param = {
+            eventProperties:{
+            common3: 'cc3',
+            common4: 100,
+            }
+        };
+        ido.registerEventProperties(param, function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'registerEventProperties:' + ret.result;
+            printfLog(log);
+        });
+    }
+    function getVersion() {
+        ido.getVersion(function (ret, err) {
+            alert("ret = " + JSON.stringify(ret) + "err = " + JSON.stringify(err));
+            var log = 'version' + ret.version;
+            printfLog(log);
+        });
+    }
+</script>
+
+</html>

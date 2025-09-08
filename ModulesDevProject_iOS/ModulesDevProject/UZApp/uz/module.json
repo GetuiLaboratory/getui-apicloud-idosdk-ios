@@ -1,0 +1,7 @@
+[
+ {
+ "name":"GetuiIdo",
+ "class":"UZModuleGetuiIdoSDK",
+ "methods":["initialize","preSetParams","userId","registerEventProperties","gtcid","startSdk","trackEventBegin","trackEventEnd","trackCountEvent","setProfile","getVersion"]
+ }
+]
